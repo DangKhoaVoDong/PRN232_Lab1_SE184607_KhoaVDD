@@ -11,6 +11,8 @@ public interface IUnitOfWork : IDisposable
     IGenericRepository<Subject> Subjects { get; }
     IGenericRepository<Student> Students { get; }
     IGenericRepository<Enrollment> Enrollments { get; }
+    IGenericRepository<User> Users { get; }
+    IGenericRepository<RefreshToken> RefreshTokens { get; }
 
     Task<int> SaveChangesAsync();
     Task BeginTransactionAsync();

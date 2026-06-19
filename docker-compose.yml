@@ -24,6 +24,11 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__DefaultConnection: "Server=db,1433;Database=PRN232_LMS_SE184607;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
+      Jwt__Secret: "PRN232_LMS_SE184607_SuperSecretKey_ForJWT_2026!"
+      Jwt__Issuer: "PRN232.LMS"
+      Jwt__Audience: "PRN232.LMS"
+      Jwt__AccessTokenExpirationMinutes: "60"
+      Jwt__RefreshTokenExpirationDays: "7"
     ports:
       - "8080:8080"
     depends_on:

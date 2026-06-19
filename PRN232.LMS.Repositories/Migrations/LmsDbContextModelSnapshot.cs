@@ -4208,6 +4208,44 @@ namespace PRN232.LMS.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PRN232.LMS.Repositories.Entities.RefreshToken", b =>
+                {
+                    b.Property<int>("RefreshTokenId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("RefreshTokenId");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RefreshTokenId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("CreatedAt");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("ExpiresAt");
+
+                    b.Property<bool>("IsRevoked")
+                        .HasColumnType("bit")
+                        .HasColumnName("IsRevoked");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("Token");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int")
+                        .HasColumnName("UserId");
+
+                    b.HasKey("RefreshTokenId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshToken", (string)null);
+                });
+
             modelBuilder.Entity("PRN232.LMS.Repositories.Entities.Semester", b =>
                 {
                     b.Property<int>("SemesterId")
@@ -4298,7 +4336,21 @@ namespace PRN232.LMS.Repositories.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("FullName");
 
+                    b.Property<string>("Phone")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("Phone");
+
+                    b.Property<string>("StudentCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("StudentCode");
+
                     b.HasKey("StudentId");
+
+                    b.HasIndex("StudentCode")
+                        .IsUnique();
 
                     b.ToTable("Student", (string)null);
 
@@ -4308,350 +4360,450 @@ namespace PRN232.LMS.Repositories.Migrations
                             StudentId = 1,
                             DateOfBirth = new DateTime(2001, 2, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student01@example.com",
-                            FullName = "Student 01"
+                            FullName = "Student 01",
+                            Phone = "+84900000001",
+                            StudentCode = "SE19801"
                         },
                         new
                         {
                             StudentId = 2,
                             DateOfBirth = new DateTime(2002, 3, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student02@example.com",
-                            FullName = "Student 02"
+                            FullName = "Student 02",
+                            Phone = "+84900000002",
+                            StudentCode = "SE19802"
                         },
                         new
                         {
                             StudentId = 3,
                             DateOfBirth = new DateTime(2003, 4, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student03@example.com",
-                            FullName = "Student 03"
+                            FullName = "Student 03",
+                            Phone = "+84900000003",
+                            StudentCode = "SE19803"
                         },
                         new
                         {
                             StudentId = 4,
                             DateOfBirth = new DateTime(2004, 5, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student04@example.com",
-                            FullName = "Student 04"
+                            FullName = "Student 04",
+                            Phone = "+84900000004",
+                            StudentCode = "SE19804"
                         },
                         new
                         {
                             StudentId = 5,
                             DateOfBirth = new DateTime(2000, 6, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student05@example.com",
-                            FullName = "Student 05"
+                            FullName = "Student 05",
+                            Phone = "+84900000005",
+                            StudentCode = "SE19805"
                         },
                         new
                         {
                             StudentId = 6,
                             DateOfBirth = new DateTime(2001, 7, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student06@example.com",
-                            FullName = "Student 06"
+                            FullName = "Student 06",
+                            Phone = "+84900000006",
+                            StudentCode = "SE19806"
                         },
                         new
                         {
                             StudentId = 7,
                             DateOfBirth = new DateTime(2002, 8, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student07@example.com",
-                            FullName = "Student 07"
+                            FullName = "Student 07",
+                            Phone = "+84900000007",
+                            StudentCode = "SE19807"
                         },
                         new
                         {
                             StudentId = 8,
                             DateOfBirth = new DateTime(2003, 9, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student08@example.com",
-                            FullName = "Student 08"
+                            FullName = "Student 08",
+                            Phone = "+84900000008",
+                            StudentCode = "SE19808"
                         },
                         new
                         {
                             StudentId = 9,
                             DateOfBirth = new DateTime(2004, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student09@example.com",
-                            FullName = "Student 09"
+                            FullName = "Student 09",
+                            Phone = "+84900000009",
+                            StudentCode = "SE19809"
                         },
                         new
                         {
                             StudentId = 10,
                             DateOfBirth = new DateTime(2000, 11, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student10@example.com",
-                            FullName = "Student 10"
+                            FullName = "Student 10",
+                            Phone = "+84900000010",
+                            StudentCode = "SE19810"
                         },
                         new
                         {
                             StudentId = 11,
                             DateOfBirth = new DateTime(2001, 12, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student11@example.com",
-                            FullName = "Student 11"
+                            FullName = "Student 11",
+                            Phone = "+84900000011",
+                            StudentCode = "SE19811"
                         },
                         new
                         {
                             StudentId = 12,
                             DateOfBirth = new DateTime(2002, 1, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student12@example.com",
-                            FullName = "Student 12"
+                            FullName = "Student 12",
+                            Phone = "+84900000012",
+                            StudentCode = "SE19812"
                         },
                         new
                         {
                             StudentId = 13,
                             DateOfBirth = new DateTime(2003, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student13@example.com",
-                            FullName = "Student 13"
+                            FullName = "Student 13",
+                            Phone = "+84900000013",
+                            StudentCode = "SE19813"
                         },
                         new
                         {
                             StudentId = 14,
                             DateOfBirth = new DateTime(2004, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student14@example.com",
-                            FullName = "Student 14"
+                            FullName = "Student 14",
+                            Phone = "+84900000014",
+                            StudentCode = "SE19814"
                         },
                         new
                         {
                             StudentId = 15,
                             DateOfBirth = new DateTime(2000, 4, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student15@example.com",
-                            FullName = "Student 15"
+                            FullName = "Student 15",
+                            Phone = "+84900000015",
+                            StudentCode = "SE19815"
                         },
                         new
                         {
                             StudentId = 16,
                             DateOfBirth = new DateTime(2001, 5, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student16@example.com",
-                            FullName = "Student 16"
+                            FullName = "Student 16",
+                            Phone = "+84900000016",
+                            StudentCode = "SE19816"
                         },
                         new
                         {
                             StudentId = 17,
                             DateOfBirth = new DateTime(2002, 6, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student17@example.com",
-                            FullName = "Student 17"
+                            FullName = "Student 17",
+                            Phone = "+84900000017",
+                            StudentCode = "SE19817"
                         },
                         new
                         {
                             StudentId = 18,
                             DateOfBirth = new DateTime(2003, 7, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student18@example.com",
-                            FullName = "Student 18"
+                            FullName = "Student 18",
+                            Phone = "+84900000018",
+                            StudentCode = "SE19818"
                         },
                         new
                         {
                             StudentId = 19,
                             DateOfBirth = new DateTime(2004, 8, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student19@example.com",
-                            FullName = "Student 19"
+                            FullName = "Student 19",
+                            Phone = "+84900000019",
+                            StudentCode = "SE19819"
                         },
                         new
                         {
                             StudentId = 20,
                             DateOfBirth = new DateTime(2000, 9, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student20@example.com",
-                            FullName = "Student 20"
+                            FullName = "Student 20",
+                            Phone = "+84900000020",
+                            StudentCode = "SE19820"
                         },
                         new
                         {
                             StudentId = 21,
                             DateOfBirth = new DateTime(2001, 10, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student21@example.com",
-                            FullName = "Student 21"
+                            FullName = "Student 21",
+                            Phone = "+84900000021",
+                            StudentCode = "SE19821"
                         },
                         new
                         {
                             StudentId = 22,
                             DateOfBirth = new DateTime(2002, 11, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student22@example.com",
-                            FullName = "Student 22"
+                            FullName = "Student 22",
+                            Phone = "+84900000022",
+                            StudentCode = "SE19822"
                         },
                         new
                         {
                             StudentId = 23,
                             DateOfBirth = new DateTime(2003, 12, 24, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student23@example.com",
-                            FullName = "Student 23"
+                            FullName = "Student 23",
+                            Phone = "+84900000023",
+                            StudentCode = "SE19823"
                         },
                         new
                         {
                             StudentId = 24,
                             DateOfBirth = new DateTime(2004, 1, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student24@example.com",
-                            FullName = "Student 24"
+                            FullName = "Student 24",
+                            Phone = "+84900000024",
+                            StudentCode = "SE19824"
                         },
                         new
                         {
                             StudentId = 25,
                             DateOfBirth = new DateTime(2000, 2, 26, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student25@example.com",
-                            FullName = "Student 25"
+                            FullName = "Student 25",
+                            Phone = "+84900000025",
+                            StudentCode = "SE19825"
                         },
                         new
                         {
                             StudentId = 26,
                             DateOfBirth = new DateTime(2001, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student26@example.com",
-                            FullName = "Student 26"
+                            FullName = "Student 26",
+                            Phone = "+84900000026",
+                            StudentCode = "SE19826"
                         },
                         new
                         {
                             StudentId = 27,
                             DateOfBirth = new DateTime(2002, 4, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student27@example.com",
-                            FullName = "Student 27"
+                            FullName = "Student 27",
+                            Phone = "+84900000027",
+                            StudentCode = "SE19827"
                         },
                         new
                         {
                             StudentId = 28,
                             DateOfBirth = new DateTime(2003, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student28@example.com",
-                            FullName = "Student 28"
+                            FullName = "Student 28",
+                            Phone = "+84900000028",
+                            StudentCode = "SE19828"
                         },
                         new
                         {
                             StudentId = 29,
                             DateOfBirth = new DateTime(2004, 6, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student29@example.com",
-                            FullName = "Student 29"
+                            FullName = "Student 29",
+                            Phone = "+84900000029",
+                            StudentCode = "SE19829"
                         },
                         new
                         {
                             StudentId = 30,
                             DateOfBirth = new DateTime(2000, 7, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student30@example.com",
-                            FullName = "Student 30"
+                            FullName = "Student 30",
+                            Phone = "+84900000030",
+                            StudentCode = "SE19830"
                         },
                         new
                         {
                             StudentId = 31,
                             DateOfBirth = new DateTime(2001, 8, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student31@example.com",
-                            FullName = "Student 31"
+                            FullName = "Student 31",
+                            Phone = "+84900000031",
+                            StudentCode = "SE19831"
                         },
                         new
                         {
                             StudentId = 32,
                             DateOfBirth = new DateTime(2002, 9, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student32@example.com",
-                            FullName = "Student 32"
+                            FullName = "Student 32",
+                            Phone = "+84900000032",
+                            StudentCode = "SE19832"
                         },
                         new
                         {
                             StudentId = 33,
                             DateOfBirth = new DateTime(2003, 10, 6, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student33@example.com",
-                            FullName = "Student 33"
+                            FullName = "Student 33",
+                            Phone = "+84900000033",
+                            StudentCode = "SE19833"
                         },
                         new
                         {
                             StudentId = 34,
                             DateOfBirth = new DateTime(2004, 11, 7, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student34@example.com",
-                            FullName = "Student 34"
+                            FullName = "Student 34",
+                            Phone = "+84900000034",
+                            StudentCode = "SE19834"
                         },
                         new
                         {
                             StudentId = 35,
                             DateOfBirth = new DateTime(2000, 12, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student35@example.com",
-                            FullName = "Student 35"
+                            FullName = "Student 35",
+                            Phone = "+84900000035",
+                            StudentCode = "SE19835"
                         },
                         new
                         {
                             StudentId = 36,
                             DateOfBirth = new DateTime(2001, 1, 9, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student36@example.com",
-                            FullName = "Student 36"
+                            FullName = "Student 36",
+                            Phone = "+84900000036",
+                            StudentCode = "SE19836"
                         },
                         new
                         {
                             StudentId = 37,
                             DateOfBirth = new DateTime(2002, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student37@example.com",
-                            FullName = "Student 37"
+                            FullName = "Student 37",
+                            Phone = "+84900000037",
+                            StudentCode = "SE19837"
                         },
                         new
                         {
                             StudentId = 38,
                             DateOfBirth = new DateTime(2003, 3, 11, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student38@example.com",
-                            FullName = "Student 38"
+                            FullName = "Student 38",
+                            Phone = "+84900000038",
+                            StudentCode = "SE19838"
                         },
                         new
                         {
                             StudentId = 39,
                             DateOfBirth = new DateTime(2004, 4, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student39@example.com",
-                            FullName = "Student 39"
+                            FullName = "Student 39",
+                            Phone = "+84900000039",
+                            StudentCode = "SE19839"
                         },
                         new
                         {
                             StudentId = 40,
                             DateOfBirth = new DateTime(2000, 5, 13, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student40@example.com",
-                            FullName = "Student 40"
+                            FullName = "Student 40",
+                            Phone = "+84900000040",
+                            StudentCode = "SE19840"
                         },
                         new
                         {
                             StudentId = 41,
                             DateOfBirth = new DateTime(2001, 6, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student41@example.com",
-                            FullName = "Student 41"
+                            FullName = "Student 41",
+                            Phone = "+84900000041",
+                            StudentCode = "SE19841"
                         },
                         new
                         {
                             StudentId = 42,
                             DateOfBirth = new DateTime(2002, 7, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student42@example.com",
-                            FullName = "Student 42"
+                            FullName = "Student 42",
+                            Phone = "+84900000042",
+                            StudentCode = "SE19842"
                         },
                         new
                         {
                             StudentId = 43,
                             DateOfBirth = new DateTime(2003, 8, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student43@example.com",
-                            FullName = "Student 43"
+                            FullName = "Student 43",
+                            Phone = "+84900000043",
+                            StudentCode = "SE19843"
                         },
                         new
                         {
                             StudentId = 44,
                             DateOfBirth = new DateTime(2004, 9, 17, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student44@example.com",
-                            FullName = "Student 44"
+                            FullName = "Student 44",
+                            Phone = "+84900000044",
+                            StudentCode = "SE19844"
                         },
                         new
                         {
                             StudentId = 45,
                             DateOfBirth = new DateTime(2000, 10, 18, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student45@example.com",
-                            FullName = "Student 45"
+                            FullName = "Student 45",
+                            Phone = "+84900000045",
+                            StudentCode = "SE19845"
                         },
                         new
                         {
                             StudentId = 46,
                             DateOfBirth = new DateTime(2001, 11, 19, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student46@example.com",
-                            FullName = "Student 46"
+                            FullName = "Student 46",
+                            Phone = "+84900000046",
+                            StudentCode = "SE19846"
                         },
                         new
                         {
                             StudentId = 47,
                             DateOfBirth = new DateTime(2002, 12, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student47@example.com",
-                            FullName = "Student 47"
+                            FullName = "Student 47",
+                            Phone = "+84900000047",
+                            StudentCode = "SE19847"
                         },
                         new
                         {
                             StudentId = 48,
                             DateOfBirth = new DateTime(2003, 1, 21, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student48@example.com",
-                            FullName = "Student 48"
+                            FullName = "Student 48",
+                            Phone = "+84900000048",
+                            StudentCode = "SE19848"
                         },
                         new
                         {
                             StudentId = 49,
                             DateOfBirth = new DateTime(2004, 2, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student49@example.com",
-                            FullName = "Student 49"
+                            FullName = "Student 49",
+                            Phone = "+84900000049",
+                            StudentCode = "SE19849"
                         },
                         new
                         {
                             StudentId = 50,
                             DateOfBirth = new DateTime(2000, 3, 23, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "student50@example.com",
-                            FullName = "Student 50"
+                            FullName = "Student 50",
+                            Phone = "+84900000050",
+                            StudentCode = "SE19850"
                         });
                 });
 
@@ -4757,6 +4909,41 @@ namespace PRN232.LMS.Repositories.Migrations
                         });
                 });
 
+            modelBuilder.Entity("PRN232.LMS.Repositories.Entities.User", b =>
+                {
+                    b.Property<int>("UserId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("UserId");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserId"));
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)")
+                        .HasColumnName("PasswordHash");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasColumnName("Role");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasColumnName("Username");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("User", (string)null);
+                });
+
             modelBuilder.Entity("PRN232.LMS.Repositories.Entities.Course", b =>
                 {
                     b.HasOne("PRN232.LMS.Repositories.Entities.Semester", "Semester")
@@ -4787,6 +4974,17 @@ namespace PRN232.LMS.Repositories.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("PRN232.LMS.Repositories.Entities.RefreshToken", b =>
+                {
+                    b.HasOne("PRN232.LMS.Repositories.Entities.User", "User")
+                        .WithMany("RefreshTokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("PRN232.LMS.Repositories.Entities.Course", b =>
                 {
                     b.Navigation("Enrollments");
@@ -4800,6 +4998,11 @@ namespace PRN232.LMS.Repositories.Migrations
             modelBuilder.Entity("PRN232.LMS.Repositories.Entities.Student", b =>
                 {
                     b.Navigation("Enrollments");
+                });
+
+            modelBuilder.Entity("PRN232.LMS.Repositories.Entities.User", b =>
+                {
+                    b.Navigation("RefreshTokens");
                 });
 #pragma warning restore 612, 618
         }

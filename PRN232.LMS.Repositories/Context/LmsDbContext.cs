@@ -1,7 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PRN232.LMS.Repositories.Entities;
-using System.Collections.Generic;
-using System.Reflection.Emit;
 
 namespace PRN232.LMS.Repositories.Context
 {
@@ -17,6 +15,8 @@ namespace PRN232.LMS.Repositories.Context
         public DbSet<Subject> Subjects { get; set; } = null!;
         public DbSet<Student> Students { get; set; } = null!;
         public DbSet<Enrollment> Enrollments { get; set; } = null!;
+        public DbSet<User> Users { get; set; } = null!;
+        public DbSet<RefreshToken> RefreshTokens { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -68,9 +68,12 @@ namespace PRN232.LMS.Repositories.Context
                 entity.ToTable("Student");
                 entity.HasKey(e => e.StudentId);
                 entity.Property(e => e.StudentId).HasColumnName("StudentId");
+                entity.Property(e => e.StudentCode).HasColumnName("StudentCode").HasMaxLength(20);
                 entity.Property(e => e.FullName).HasColumnName("FullName").HasMaxLength(100);
                 entity.Property(e => e.Email).HasColumnName("Email").HasMaxLength(100);
+                entity.Property(e => e.Phone).HasColumnName("Phone").HasMaxLength(20);
                 entity.Property(e => e.DateOfBirth).HasColumnName("DateOfBirth");
+                entity.HasIndex(e => e.StudentCode).IsUnique();
                 entity.HasData(SeedData.Students);
             });
 
@@ -95,6 +98,36 @@ namespace PRN232.LMS.Repositories.Context
                     .WithMany(c => c.Enrollments)
                     .HasForeignKey(e => e.CourseId)
                     .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // 6. User Configuration
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.ToTable("User");
+                entity.HasKey(e => e.UserId);
+                entity.Property(e => e.UserId).HasColumnName("UserId");
+                entity.Property(e => e.Username).HasColumnName("Username").HasMaxLength(50);
+                entity.Property(e => e.PasswordHash).HasColumnName("PasswordHash").HasMaxLength(255);
+                entity.Property(e => e.Role).HasColumnName("Role").HasMaxLength(20);
+                entity.HasIndex(e => e.Username).IsUnique();
+            });
+
+            // 7. RefreshToken Configuration
+            modelBuilder.Entity<RefreshToken>(entity =>
+            {
+                entity.ToTable("RefreshToken");
+                entity.HasKey(e => e.RefreshTokenId);
+                entity.Property(e => e.RefreshTokenId).HasColumnName("RefreshTokenId");
+                entity.Property(e => e.UserId).HasColumnName("UserId");
+                entity.Property(e => e.Token).HasColumnName("Token").HasMaxLength(255);
+                entity.Property(e => e.ExpiresAt).HasColumnName("ExpiresAt");
+                entity.Property(e => e.CreatedAt).HasColumnName("CreatedAt");
+                entity.Property(e => e.IsRevoked).HasColumnName("IsRevoked");
+
+                entity.HasOne(e => e.User)
+                    .WithMany(u => u.RefreshTokens)
+                    .HasForeignKey(e => e.UserId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
         }
     }

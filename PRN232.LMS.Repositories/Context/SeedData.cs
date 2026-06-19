@@ -55,8 +55,10 @@ namespace PRN232.LMS.Repositories.Context
             .Select(i => new Student
             {
                 StudentId = i,
+                StudentCode = $"SE{i + 19800:D5}",
                 FullName = $"Student {i:00}",
                 Email = $"student{i:00}@example.com",
+                Phone = $"+8490{i:D7}",
                 DateOfBirth = new DateTime(2000 + (i % 5), (i % 12) + 1, (i % 28) + 1)
             })
             .ToArray();

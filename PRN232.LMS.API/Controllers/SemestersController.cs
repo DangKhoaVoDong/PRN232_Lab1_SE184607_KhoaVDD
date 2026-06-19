@@ -1,3 +1,5 @@
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PRN232.LMS.Services.Models.Queries;
 using PRN232.LMS.Services.Models.Requests;
@@ -7,7 +9,9 @@ using PRN232.LMS.Services.Interfaces;
 namespace PRN232.LMS.API.Controllers
 {
     [ApiController]
-    [Route("api/semesters")]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/semesters")]
+    [Authorize]
     public class SemestersController : ControllerBase
     {
         private readonly ICrudService<SemesterResponse, SemesterRequest, SemesterListQuery> _service;

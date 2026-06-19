@@ -57,8 +57,10 @@ namespace PRN232.LMS.Services.Mappings
         public static StudentBusinessModel ToBusiness(this Student entity, bool includeEnrollments = false) => new()
         {
             StudentId = entity.StudentId,
+            StudentCode = entity.StudentCode,
             FullName = entity.FullName,
             Email = entity.Email,
+            Phone = entity.Phone,
             DateOfBirth = entity.DateOfBirth,
             Enrollments = includeEnrollments
                 ? entity.Enrollments?.Select(e => e.ToBusiness()).ToList() ?? new()
@@ -68,11 +70,35 @@ namespace PRN232.LMS.Services.Mappings
         public static StudentResponse ToResponse(this StudentBusinessModel model) => new()
         {
             StudentId = model.StudentId,
+            StudentCode = model.StudentCode,
             FullName = model.FullName,
             Email = model.Email,
+            Phone = model.Phone,
             DateOfBirth = model.DateOfBirth,
             Enrollments = model.Enrollments.Select(e => e.ToBriefResponse()).ToList()
         };
+
+        public static StudentV2Response ToV2Response(this StudentBusinessModel model)
+        {
+            var today = DateTime.Today;
+            var age = today.Year - model.DateOfBirth.Year;
+            if (model.DateOfBirth.Date > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            return new StudentV2Response
+            {
+                StudentId = model.StudentId,
+                StudentCode = model.StudentCode,
+                FullName = model.FullName,
+                Email = model.Email,
+                Phone = model.Phone,
+                DateOfBirth = model.DateOfBirth,
+                Age = age,
+                Enrollments = model.Enrollments.Select(e => e.ToBriefResponse()).ToList()
+            };
+        }
 
         public static EnrollmentBusinessModel ToBusiness(this Enrollment entity) => new()
         {

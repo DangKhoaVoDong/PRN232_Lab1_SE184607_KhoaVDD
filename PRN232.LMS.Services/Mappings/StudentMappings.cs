@@ -13,8 +13,10 @@ namespace PRN232.LMS.Services.Mappings
             return new StudentResponse
             {
                 StudentId = entity.StudentId,
+                StudentCode = entity.StudentCode,
                 FullName = entity.FullName,
                 Email = entity.Email,
+                Phone = entity.Phone,
                 DateOfBirth = entity.DateOfBirth,
                 Enrollments = includeEnrollments
                     ? entity.Enrollments?.Select(e => new EnrollmentBriefResponse
@@ -31,16 +33,20 @@ namespace PRN232.LMS.Services.Mappings
         {
             return new Student
             {
+                StudentCode = request.StudentCode,
                 FullName = request.FullName,
                 Email = request.Email,
+                Phone = request.Phone,
                 DateOfBirth = request.DateOfBirth
             };
         }
 
         public static void UpdateEntity(this Student entity, StudentRequest request)
         {
+            entity.StudentCode = request.StudentCode;
             entity.FullName = request.FullName;
             entity.Email = request.Email;
+            entity.Phone = request.Phone;
             entity.DateOfBirth = request.DateOfBirth;
         }
     }

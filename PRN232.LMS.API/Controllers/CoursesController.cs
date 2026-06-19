@@ -1,3 +1,5 @@
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PRN232.LMS.Services.Interfaces;
 using PRN232.LMS.Services.Models.Business;
@@ -8,7 +10,9 @@ using PRN232.LMS.Services.Models.Responses;
 namespace PRN232.LMS.API.Controllers
 {
     [ApiController]
-    [Route("api/courses")]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/courses")]
+    [Authorize]
     public class CoursesController : ControllerBase
     {
         private readonly ICrudService<CourseResponse, CourseRequest, CourseListQuery> _service;

@@ -1,3 +1,5 @@
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PRN232.LMS.Services.Interfaces;
 using PRN232.LMS.Services.Models.Queries;
@@ -7,7 +9,9 @@ using PRN232.LMS.Services.Models.Responses;
 namespace PRN232.LMS.API.Controllers
 {
     [ApiController]
-    [Route("api/enrollments")]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/enrollments")]
+    [Authorize]
     public class EnrollmentsController : ControllerBase
     {
         private readonly ICrudService<EnrollmentResponse, EnrollmentRequest, EnrollmentListQuery> _service;

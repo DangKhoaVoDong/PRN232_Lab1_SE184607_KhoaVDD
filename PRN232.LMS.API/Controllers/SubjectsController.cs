@@ -1,3 +1,5 @@
+using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PRN232.LMS.Services.Models.Queries;
 using PRN232.LMS.Services.Models.Requests;
@@ -7,7 +9,9 @@ using PRN232.LMS.Services.Interfaces;
 namespace PRN232.LMS.API.Controllers
 {
     [ApiController]
-    [Route("api/subjects")]
+    [ApiVersion("1.0")]
+    [Route("api/v{version:apiVersion}/subjects")]
+    [Authorize]
     public class SubjectsController : ControllerBase
     {
         private readonly ICrudService<SubjectResponse, SubjectRequest, SubjectListQuery> _service;

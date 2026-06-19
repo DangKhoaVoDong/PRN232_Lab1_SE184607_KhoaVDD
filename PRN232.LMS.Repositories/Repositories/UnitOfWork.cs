@@ -33,6 +33,8 @@ public class UnitOfWork : IUnitOfWork
     public IGenericRepository<Subject> Subjects => Repository<Subject>();
     public IGenericRepository<Student> Students => Repository<Student>();
     public IGenericRepository<Enrollment> Enrollments => Repository<Enrollment>();
+    public IGenericRepository<User> Users => Repository<User>();
+    public IGenericRepository<RefreshToken> RefreshTokens => Repository<RefreshToken>();
 
     public async Task<int> SaveChangesAsync() => await _context.SaveChangesAsync();
 
